@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber Shop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:#111;color:#fff;scroll-behavior:smooth;}
+header{background:#000;padding:20px;text-align:center;position:sticky;top:0;z-index:100;}
+header h1{color:#f4c430;margin-bottom:10px;}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;cursor:pointer;}
+nav a:hover{color:#f4c430;}
+section{padding:50px 20px;text-align:center;}
+h2{color:#f4c430;margin-bottom:25px;}
+
+/* PRICES */
+.prices{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.price-box{background:#222;padding:20px;width:220px;border-radius:10px;}
+.price-box span{color:#f4c430;font-size:22px;}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;}
+.gallery img{width:100%;border-radius:10px;}
+
+/* BOOKING */
+form{max-width:400px;margin:auto;background:#222;padding:20px;border-radius:10px;}
+input,button{width:100%;padding:12px;margin:8px 0;border:none;border-radius:5px;}
+input{background:#333;color:white;}
+button{background:#f4c430;font-weight:bold;cursor:pointer;}
+button:hover{background:#d4aa2a;}
+
+/* FOOTER */
+footer{background:#000;text-align:center;padding:15px;margin-top:30px;}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Barber Shop</h1>
+    <nav>
+        <a href="#prices">Prix</a>
+        <a href="#gallery">Modèles</a>
+        <a href="#booking">Rendez-vous</a>
+    </nav>
+</header>
+
+<!-- PRICES SECTION -->
+<section id="prices">
+    <h2>Nos Prix</h2>
+    <div class="prices">
+        <div class="price-box">
+            <h3>Coupe Classique</h3>
+            <span>20 €</span>
+        </div>
+        <div class="price-box">
+            <h3>Dégradé</h3>
+            <span>25 €</span>
+        </div>
+        <div class="price-box">
+            <h3>Barbe</h3>
+            <span>15 €</span>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+    <h2>Modèles de Coupes</h2>
+    <div class="gallery">
+        <img src="c:\Users\DELL\Desktop\html\coiffeur\cp1t.jpg" alt="Coupe 1">
+        <img src="c:\Users\DELL\Desktop\html\coiffeur\CP2.jpg" alt="Coupe 2">
+        <img src="c:\Users\DELL\Desktop\html\coiffeur\CP3.jpg" alt="Coupe 3">
+        <img src="c:\Users\DELL\Desktop\html\coiffeur\CP4.jpg" alt="Coupe 4">
+    </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section id="booking">
+    <h2>Prendre un Rendez-vous</h2>
+    <form id="bookingForm">
+        <input type="text" id="name" placeholder="Votre nom" required>
+        <input type="tel" id="phone" placeholder="Téléphone" required>
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+        <button type="submit">Réserver</button>
+    </form>
+    <p id="confirmation" style="margin-top:15px;"></p>
+</section>
+
+<footer>
+    <p>© 2026 Barber Shop</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    document.getElementById("confirmation").textContent =
+        `Merci ${name} (${phone}), votre rendez-vous est confirmé le ${date} à ${time}.`;
+});
+</script>
+
+</body>
+</html>
